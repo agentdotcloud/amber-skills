@@ -1,0 +1,10 @@
+{
+  "name": "amber-sandbox",
+  "description": "Run isolated Firecracker microVM sandboxes on Amber (sandbox.agent.cloud) via remote MCP, Python (amber-sandbox), TypeScript (@amber-sandbox/sdk), or the amber CLI",
+  "version": "0.1.2",
+  "author": {
+    "name": "Agent Cloud"
+  },
+  "repository": "https://github.com/agentdotcloud/skills",
+  "keywords": ["amber", "sandbox", "firecracker", "microvm", "mcp", "skill"]
+}

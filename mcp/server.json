@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.agentdotcloud/amber-sandbox",
+  "title": "Amber Sandboxes",
+  "description": "Firecracker microVM sandboxes for AI agents: exec, file I/O, CoW fork, and auto-pause ($0/hr idle).",
+  "version": "0.1.2",
+  "websiteUrl": "https://sandbox.agent.cloud",
+  "repository": {
+    "url": "https://github.com/agentdotcloud/skills",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/agentdotcloud/skills/main/assets/amber-mark.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"],
+      "theme": "light"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/agentdotcloud/skills/main/assets/amber-mark-dark.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"],
+      "theme": "dark"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sandbox.agent.cloud/mcp"
+    }
+  ]
+}

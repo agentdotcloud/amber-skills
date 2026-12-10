@@ -1,0 +1,51 @@
+name: publish-mcp
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'mcp-v*'
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish Amber remote MCP server to Official MCP Registry
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify tag matches mcp/server.json version
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, pathlib
+          version = json.loads(pathlib.Path("mcp/server.json").read_text("utf-8"))["version"]
+          if os.environ.get("GITHUB_REF_TYPE") == "tag":
+              expected = f"mcp-v{version}"
+              actual = os.environ.get("GITHUB_REF_NAME", "")
+              assert actual == expected, f"Tag {actual!r} does not match mcp/server.json version ({expected!r})"
+          PY
+
+      - name: Verify mcp-publisher v1.8.23 and publish via GitHub OIDC
+        shell: bash
+        run: |
+          set -euo pipefail
+          BIN_DIR="$(mktemp -d)"
+          trap 'rm -rf "$BIN_DIR"' EXIT
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.23/mcp-publisher_linux_amd64.tar.gz" \
+            -o "$BIN_DIR/mcp-publisher_linux_amd64.tar.gz"
+          echo "d338561760933e87af6dfce4673b0b9e76d2bb7b954f8d090a9285a77a2d449c  $BIN_DIR/mcp-publisher_linux_amd64.tar.gz" \
+            | sha256sum -c -
+          tar -xzf "$BIN_DIR/mcp-publisher_linux_amd64.tar.gz" -C "$BIN_DIR"
+          "$BIN_DIR/mcp-publisher" validate mcp/server.json
+          "$BIN_DIR/mcp-publisher" login github-oidc
+          "$BIN_DIR/mcp-publisher" publish mcp/server.json

@@ -1,0 +1,16 @@
+{
+  "name": "amber",
+  "owner": {
+    "name": "Agent Cloud"
+  },
+  "metadata": {
+    "description": "Isolated Linux Firecracker microVM sandboxes on Amber (sandbox.agent.cloud) with auto-pause, copy-on-write fork, remote MCP, Python and TypeScript SDKs, and the amber CLI"
+  },
+  "plugins": [
+    {
+      "name": "amber-sandbox",
+      "source": "./",
+      "description": "Run isolated Firecracker microVM sandboxes on Amber (sandbox.agent.cloud) via remote MCP, Python (amber-sandbox), TypeScript (@amber-sandbox/sdk), or the amber CLI"
+    }
+  ]
+}
