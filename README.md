@@ -67,6 +67,7 @@ Sign in with your Amber account in the browser when prompted; no static API key 
 │   ├── ci.yml                  # Metadata & mcp-publisher validation on PR/push
 │   └── publish-mcp.yml         # GitHub OIDC publisher for Official MCP Registry
 ├── assets/
+│   ├── amber-icon-400.png      # 400x400 PNG icon for MCP directories
 │   ├── amber-mark.svg          # Light-theme SVG icon
 │   └── amber-mark-dark.svg     # Dark-theme SVG icon
 ├── mcp/
@@ -75,6 +76,7 @@ Sign in with your Amber account in the browser when prompted; no static API key 
 ├── skills/
 │   └── amber-sandbox/
 │       └── SKILL.md            # Agent skill for MCP, Python, TypeScript, and CLI
+├── llms-install.md             # Step-by-step MCP setup for agents (Cline, Claude, Cursor)
 └── LICENSE                     # MIT License
 ```
 
