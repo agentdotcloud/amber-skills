@@ -54,7 +54,7 @@ Sign in with your Amber account in the browser when prompted; no static API key 
 - **Web & Console:** [https://sandbox.agent.cloud](https://sandbox.agent.cloud)
 - **Python SDK (`amber-sandbox` on PyPI):** [`https://pypi.org/project/amber-sandbox/`](https://pypi.org/project/amber-sandbox/) (`pip install amber-sandbox`)
 - **TypeScript / Node.js SDK (`@amber-sandbox/sdk` on npm):** [`https://www.npmjs.com/package/@amber-sandbox/sdk`](https://www.npmjs.com/package/@amber-sandbox/sdk) (`npm install @amber-sandbox/sdk`)
-- **Amber CLI:** `curl -fsSL https://sandbox.agent.cloud/install.sh | sh`
+- **Amber CLI:** Installation guide at [https://sandbox.agent.cloud/docs](https://sandbox.agent.cloud/docs)
 
 ## Repository Layout
 

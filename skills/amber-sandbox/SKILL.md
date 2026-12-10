@@ -161,10 +161,9 @@ await client.withSandbox({ size: "mu", network: "trusted", allowHosts: ["api.git
 
 ## 4. CLI (`amber`)
 
-Install and authenticate in two commands:
+Follow the CLI installation guide at `https://sandbox.agent.cloud/docs` (or install the SDKs directly with `pip install amber-sandbox` or `npm install @amber-sandbox/sdk`), then authenticate:
 
 ```bash
-curl -fsSL https://sandbox.agent.cloud/install.sh | sh
 amber login --browser
 ```
 
