@@ -34,7 +34,7 @@ jobs:
 
           plugin = json.loads(pathlib.Path(".claude-plugin/plugin.json").read_text("utf-8"))
           assert plugin["name"] == "amber-sandbox"
-          assert plugin["repository"] == "https://github.com/agentdotcloud/skills"
+          assert plugin["repository"] == "https://github.com/agentdotcloud/amber-skills"
           assert marketplace["plugins"][0]["name"] == plugin["name"]
           assert marketplace["plugins"][0]["source"].startswith("./"), "marketplace plugin source must start with './'"
 
@@ -42,6 +42,11 @@ jobs:
           assert server["$schema"] == "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json"
           assert server["name"] == "io.github.agentdotcloud/amber-sandbox"
           assert 1 <= len(server["description"]) <= 100, f"description length {len(server['description'])} > 100"
+          assert server["repository"]["url"] == "https://github.com/agentdotcloud/amber-skills"
+          assert all(
+              icon["src"].startswith("https://raw.githubusercontent.com/agentdotcloud/amber-skills/main/assets/")
+              for icon in server["icons"]
+          )
           assert server["remotes"] == [{"type": "streamable-http", "url": "https://sandbox.agent.cloud/mcp"}]
 
           for svg_path in ["assets/amber-mark.svg", "assets/amber-mark-dark.svg"]:

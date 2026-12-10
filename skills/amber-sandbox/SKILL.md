@@ -7,7 +7,7 @@ description: "Run isolated Firecracker microVM sandboxes on Amber (sandbox.agent
 
 Amber runs isolated Linux Firecracker microVMs at `https://sandbox.agent.cloud`. Idle sandboxes pause automatically (`$0.00/hr` compute while asleep), resume from warm on-host sleep in under 1 ms (cold object-storage restore takes seconds), create fresh microVMs in 17.3 ms median host-local on an idle bare-metal host (sub-100 ms plus network RTT end-to-end over the API), and branch via copy-on-write `fork` / `fork_many`.
 
-Install this skill across coding agents with `npx skills add agentdotcloud/skills`.
+Install this skill across coding agents with `npx skills add agentdotcloud/amber-skills`.
 
 ## 1. Remote MCP (One-Line OAuth Setup)
 

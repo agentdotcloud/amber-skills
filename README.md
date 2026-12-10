@@ -11,19 +11,19 @@ Amber runs isolated Linux Firecracker microVMs for coding agents, untrusted code
 Install `amber-sandbox` for Claude Code, OpenAI Codex, Cursor, OpenCode, Windsurf, and 75+ coding agents:
 
 ```bash
-npx skills add agentdotcloud/skills
+npx skills add agentdotcloud/amber-skills
 ```
 
 To target a single skill explicitly:
 
 ```bash
-npx skills add agentdotcloud/skills --skill amber-sandbox
+npx skills add agentdotcloud/amber-skills --skill amber-sandbox
 ```
 
 ### Claude Code Plugin Marketplace
 
 ```bash
-claude plugin marketplace add agentdotcloud/skills
+claude plugin marketplace add agentdotcloud/amber-skills
 claude plugin install amber-sandbox@amber --scope user
 ```
 
