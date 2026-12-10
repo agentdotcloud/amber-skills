@@ -24,13 +24,17 @@ Follow the section for your client. Each section adds one server named `amber`.
 ### Cline
 
 1. In Cline, open MCP Servers, then select Configure MCP Servers. This opens `cline_mcp_settings.json`.
-2. Add this entry inside the `mcpServers` object:
+2. Add the `amber` entry inside the `mcpServers` object. If the file has no other servers, it looks like this:
 
    ```json
-   "amber": {
-     "type": "streamableHttp",
-     "url": "https://sandbox.agent.cloud/mcp",
-     "disabled": false
+   {
+     "mcpServers": {
+       "amber": {
+         "type": "streamableHttp",
+         "url": "https://sandbox.agent.cloud/mcp",
+         "disabled": false
+       }
+     }
    }
    ```
 
